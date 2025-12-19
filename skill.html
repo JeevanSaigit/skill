@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Task Dashboard</title>
+<style>
+body{font-family:Arial}
+</style>
+</head>
+
+<body>
+
+<input id="task" placeholder="Task">
+<button onclick="add()">Add</button>
+<input id="f" placeholder="Filter" onkeyup="show()">
+
+<ul id="list"></ul>
+
+<button onclick="load()">Fetch Data</button>
+<p id="msg"></p>
+
+<script>
+let tasks=JSON.parse(localStorage.getItem("tasks"))||[];
+
+function add(){
+if(task.value=="")return;
+tasks.push(task.value);
+localStorage.setItem("tasks",JSON.stringify(tasks));
+task.value="";
+show();
+}
+
+function edit(i){
+let n=prompt("Edit task",tasks[i]);
+if(n){
+tasks[i]=n;
+localStorage.setItem("tasks",JSON.stringify(tasks));
+show();
+}
+}
+
+function show(){   
+list.innerHTML="";
+tasks.filter(t=>t.includes(f.value))
+.forEach((t,i)=>{
+list.innerHTML+=`<li>${t}
+<button onclick="edit(${i})">Edit</button></li>`;
+});
+}
+
+function load(){
+fetch("https://jsonplaceholder.typicode.com/todos/1")
+.then(r=>r.json())
+.then(d=>msg.innerText=d.title)
+.catch(()=>msg.innerText="Error occurred");
+}
+
+show();
+</script>
+
+</body>
+</html>
